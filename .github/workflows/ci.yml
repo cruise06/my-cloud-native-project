@@ -1,0 +1,25 @@
+name: Monorepo Structure Check
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  verify-architecture:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Verify Core Directories
+        run: |
+          echo "🔍 Checking for critical architectural components..."
+          if [ -d "apps" ] && [ -d "libs" ] && [ -d "infrastructure" ]; then
+            echo "✅ Architecture verification passed: apps, libs, and infrastructure exist."
+            exit 0
+          else
+            echo "❌ Critical directories missing!"
+            exit 1
+          fi

@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+dist/
+build/
+coverage/
+
+# Environment variables
+.env
+
+# System files
+.DS_Store
+.idea/
+.vscode/
+
+# Infrastructure state
+terraform.tfstate
+terraform.tfstate.backup

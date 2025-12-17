@@ -1,0 +1,7 @@
+# 语法: 路径 所有者
+# 基础设施代码必须由 DevOps 团队审核
+/infrastructure/ @my-org/devops-team
+/.github/        @my-org/arch-team
+
+# 核心公共库修改需要架构师审核
+/libs/           @my-org/arch-team
